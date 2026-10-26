@@ -1,0 +1,57 @@
+import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_text_styles.dart';
+
+/// A standard filled button used across the app.
+/// Set [isDanger] to true for urgent/SOS actions (red background).
+class PrimaryButton extends StatelessWidget {
+  final String label;
+  final VoidCallback? onPressed;
+  final IconData? icon;
+  final bool isDanger;
+  final bool isOutlined;
+
+  const PrimaryButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.isDanger = false,
+    this.isOutlined = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final bgColor = isDanger ? AppColors.sos : AppColors.primary;
+
+    if (isOutlined) {
+      return SizedBox(
+        width: double.infinity,
+        child: OutlinedButton.icon(
+          onPressed: onPressed,
+          icon: icon != null ? Icon(icon, color: bgColor) : const SizedBox.shrink(),
+          label: Text(label, style: AppTextStyles.button.copyWith(color: bgColor)),
+          style: OutlinedButton.styleFrom(
+            side: BorderSide(color: bgColor, width: 1.4),
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          ),
+        ),
+      );
+    }
+
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton.icon(
+        onPressed: onPressed,
+        icon: icon != null ? Icon(icon, color: AppColors.textOnPrimary) : const SizedBox.shrink(),
+        label: Text(label, style: AppTextStyles.button),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: bgColor,
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        ),
+      ),
+    );
+  }
+}

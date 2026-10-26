@@ -1,0 +1,136 @@
+import 'package:flutter/material.dart';
+import '../../services/mock_repository.dart';
+import '../../theme/app_colors.dart';
+import '../../theme/app_text_styles.dart';
+import '../../utils/constants.dart';
+import '../../utils/routes.dart';
+import '../../widgets/app_bottom_nav.dart';
+
+class CustomerProfileScreen extends StatelessWidget {
+  const CustomerProfileScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final customer = MockRepository.instance.getCustomer();
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('حسابي')),
+      bottomNavigationBar: const AppBottomNav(currentIndex: 3),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(AppConstants.spacingMd),
+          children: [
+            Center(
+              child: Column(
+                children: [
+                  CircleAvatar(
+                    radius: 40,
+                    backgroundColor: AppColors.primary.withOpacity(0.1),
+                    child: Text(
+                      customer.avatarLabel,
+                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.primary),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(customer.name, style: AppTextStyles.heading2),
+                  const SizedBox(height: 4),
+                  Text(customer.phone, style: AppTextStyles.bodySecondary),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppConstants.spacingLg),
+            Container(
+              decoration: BoxDecoration(
+                color: AppColors.surface,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: AppColors.border),
+              ),
+              child: Column(
+                children: [
+                  _InfoTile(icon: Icons.phone_outlined, label: 'رقم الجوال', value: customer.phone),
+                  const Divider(height: 1),
+                  _InfoTile(icon: Icons.email_outlined, label: 'البريد الإلكتروني', value: customer.email),
+                  const Divider(height: 1),
+                  _InfoTile(icon: Icons.location_on_outlined, label: 'العنوان', value: customer.address),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppConstants.spacingLg),
+            _MenuTile(
+              icon: Icons.list_alt_outlined,
+              label: 'طلباتي',
+              onTap: () => Navigator.pushNamed(context, AppRoutes.orders),
+            ),
+            _MenuTile(
+              icon: Icons.chat_bubble_outline,
+              label: 'الرسائل',
+              onTap: () => Navigator.pushNamed(context, AppRoutes.messages),
+            ),
+            _MenuTile(
+              icon: Icons.settings_outlined,
+              label: 'الإعدادات',
+              onTap: () => Navigator.pushNamed(context, AppRoutes.settings),
+            ),
+            _MenuTile(
+              icon: Icons.help_outline,
+              label: 'المساعدة والدعم',
+              onTap: () {},
+            ),
+            _MenuTile(
+              icon: Icons.logout,
+              label: 'تسجيل الخروج',
+              color: AppColors.danger,
+              onTap: () {},
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _InfoTile extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String value;
+
+  const _InfoTile({required this.icon, required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: Icon(icon, color: AppColors.primary),
+      title: Text(label, style: AppTextStyles.caption),
+      subtitle: Text(value, style: AppTextStyles.body),
+    );
+  }
+}
+
+class _MenuTile extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final Color? color;
+
+  const _MenuTile({required this.icon, required this.label, required this.onTap, this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: ListTile(
+          leading: Icon(icon, color: color ?? AppColors.textPrimary),
+          title: Text(label, style: AppTextStyles.body.copyWith(color: color)),
+          trailing: const Icon(Icons.chevron_left, color: AppColors.textSecondary),
+          onTap: onTap,
+        ),
+      ),
+    );
+  }
+}
