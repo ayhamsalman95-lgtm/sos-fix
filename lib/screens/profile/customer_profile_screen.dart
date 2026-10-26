@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../services/mock_repository.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
@@ -25,10 +26,14 @@ class CustomerProfileScreen extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 40,
-                    backgroundColor: AppColors.primary.withOpacity(0.1),
+                    backgroundColor: AppColors.primary.withValues(alpha: 0.1),
                     child: Text(
                       customer.avatarLabel,
-                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.primary),
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -47,11 +52,23 @@ class CustomerProfileScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  _InfoTile(icon: Icons.phone_outlined, label: 'رقم الجوال', value: customer.phone),
+                  _InfoTile(
+                    icon: Icons.phone_outlined,
+                    label: 'رقم الجوال',
+                    value: customer.phone,
+                  ),
                   const Divider(height: 1),
-                  _InfoTile(icon: Icons.email_outlined, label: 'البريد الإلكتروني', value: customer.email),
+                  _InfoTile(
+                    icon: Icons.email_outlined,
+                    label: 'البريد الإلكتروني',
+                    value: customer.email,
+                  ),
                   const Divider(height: 1),
-                  _InfoTile(icon: Icons.location_on_outlined, label: 'العنوان', value: customer.address),
+                  _InfoTile(
+                    icon: Icons.location_on_outlined,
+                    label: 'العنوان',
+                    value: customer.address,
+                  ),
                 ],
               ),
             ),
@@ -94,7 +111,11 @@ class _InfoTile extends StatelessWidget {
   final String label;
   final String value;
 
-  const _InfoTile({required this.icon, required this.label, required this.value});
+  const _InfoTile({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -112,7 +133,12 @@ class _MenuTile extends StatelessWidget {
   final VoidCallback onTap;
   final Color? color;
 
-  const _MenuTile({required this.icon, required this.label, required this.onTap, this.color});
+  const _MenuTile({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.color,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -127,7 +153,10 @@ class _MenuTile extends StatelessWidget {
         child: ListTile(
           leading: Icon(icon, color: color ?? AppColors.textPrimary),
           title: Text(label, style: AppTextStyles.body.copyWith(color: color)),
-          trailing: const Icon(Icons.chevron_left, color: AppColors.textSecondary),
+          trailing: const Icon(
+            Icons.chevron_left,
+            color: AppColors.textSecondary,
+          ),
           onTap: onTap,
         ),
       ),

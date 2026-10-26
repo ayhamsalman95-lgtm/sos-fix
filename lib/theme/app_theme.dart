@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'app_colors.dart';
 
 class AppTheme {
@@ -63,10 +64,7 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(
-            color: AppColors.primary,
-            width: 1.5,
-          ),
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
         ),
       ),
 
@@ -152,9 +150,7 @@ class AppTheme {
           horizontal: 16,
           vertical: 14,
         ),
-        hintStyle: const TextStyle(
-          color: Color(0xFF9E9E9E),
-        ),
+        hintStyle: const TextStyle(color: Color(0xFF9E9E9E)),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide.none,
@@ -165,10 +161,7 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(
-            color: AppColors.primary,
-            width: 1.5,
-          ),
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
         ),
       ),
 
@@ -193,11 +186,7 @@ class AppTheme {
         elevation: 8,
       ),
 
-      dividerTheme: DividerThemeData(
-        color: darkBorder,
-        thickness: 1,
-        space: 1,
-      ),
+      dividerTheme: DividerThemeData(color: darkBorder, thickness: 1, space: 1),
 
       fontFamily: null,
     );

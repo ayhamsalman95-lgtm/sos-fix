@@ -128,7 +128,8 @@ class MockRepository {
     return thread;
   }
 
-  List<MessageModel> getMessages(String threadId) => getMessagesForThread(threadId);
+  List<MessageModel> getMessages(String threadId) =>
+      getMessagesForThread(threadId);
 
   MessageModel sendMessage(String threadId, String text) {
     final message = MessageModel(

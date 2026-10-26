@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../models/message_model.dart';
 import '../../services/mock_repository.dart';
 import '../../theme/app_colors.dart';
@@ -58,7 +59,9 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   Widget build(BuildContext context) {
     final repo = MockRepository.instance;
-    final thread = repo.getChatThreads().firstWhere((t) => t.id == widget.threadId);
+    final thread = repo.getChatThreads().firstWhere(
+      (t) => t.id == widget.threadId,
+    );
     final technician = repo.getTechnicianById(thread.technicianId);
 
     return Scaffold(
@@ -74,20 +77,33 @@ class _ChatScreenState extends State<ChatScreen> {
                 itemBuilder: (context, index) {
                   final m = _messages[index];
                   return Align(
-                    alignment: m.isFromCustomer ? Alignment.centerLeft : Alignment.centerRight,
+                    alignment: m.isFromCustomer
+                        ? Alignment.centerLeft
+                        : Alignment.centerRight,
                     child: Container(
                       margin: const EdgeInsets.only(bottom: 10),
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                      constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.72),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 10,
+                      ),
+                      constraints: BoxConstraints(
+                        maxWidth: MediaQuery.of(context).size.width * 0.72,
+                      ),
                       decoration: BoxDecoration(
-                        color: m.isFromCustomer ? AppColors.primary : AppColors.surface,
+                        color: m.isFromCustomer
+                            ? AppColors.primary
+                            : AppColors.surface,
                         borderRadius: BorderRadius.circular(14),
-                        border: m.isFromCustomer ? null : Border.all(color: AppColors.border),
+                        border: m.isFromCustomer
+                            ? null
+                            : Border.all(color: AppColors.border),
                       ),
                       child: Text(
                         m.text,
                         style: AppTextStyles.body.copyWith(
-                          color: m.isFromCustomer ? Colors.white : AppColors.textPrimary,
+                          color: m.isFromCustomer
+                              ? Colors.white
+                              : AppColors.textPrimary,
                         ),
                       ),
                     ),
@@ -109,7 +125,9 @@ class _ChatScreenState extends State<ChatScreen> {
                       child: TextField(
                         controller: _controller,
                         textAlign: TextAlign.right,
-                        decoration: const InputDecoration(hintText: 'اكتب رسالتك...'),
+                        decoration: const InputDecoration(
+                          hintText: 'اكتب رسالتك...',
+                        ),
                         onSubmitted: (_) => _send(),
                       ),
                     ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../models/technician_model.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
@@ -10,7 +11,11 @@ class TechnicianCard extends StatelessWidget {
   final TechnicianModel technician;
   final VoidCallback onTap;
 
-  const TechnicianCard({super.key, required this.technician, required this.onTap});
+  const TechnicianCard({
+    super.key,
+    required this.technician,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +32,10 @@ class TechnicianCard extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _Avatar(label: technician.avatarLabel, available: technician.available),
+            _Avatar(
+              label: technician.avatarLabel,
+              available: technician.available,
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -44,24 +52,45 @@ class TechnicianCard extends StatelessWidget {
                       ),
                       if (technician.verified) ...[
                         const SizedBox(width: 4),
-                        const Icon(Icons.verified, size: 16, color: AppColors.verifiedBadge),
+                        const Icon(
+                          Icons.verified,
+                          size: 16,
+                          color: AppColors.verifiedBadge,
+                        ),
                       ],
                     ],
                   ),
                   const SizedBox(height: 2),
-                  Text(technician.profession, style: AppTextStyles.bodySecondary),
+                  Text(
+                    technician.profession,
+                    style: AppTextStyles.bodySecondary,
+                  ),
                   const SizedBox(height: 8),
                   Row(
                     children: [
                       RatingStars(rating: technician.rating),
                       const SizedBox(width: 10),
-                      const Icon(Icons.work_outline, size: 14, color: AppColors.textSecondary),
+                      const Icon(
+                        Icons.work_outline,
+                        size: 14,
+                        color: AppColors.textSecondary,
+                      ),
                       const SizedBox(width: 2),
-                      Text('${technician.completedJobs}', style: AppTextStyles.caption),
+                      Text(
+                        '${technician.completedJobs}',
+                        style: AppTextStyles.caption,
+                      ),
                       const SizedBox(width: 10),
-                      const Icon(Icons.location_on_outlined, size: 14, color: AppColors.textSecondary),
+                      const Icon(
+                        Icons.location_on_outlined,
+                        size: 14,
+                        color: AppColors.textSecondary,
+                      ),
                       const SizedBox(width: 2),
-                      Text('${technician.distanceKm.toStringAsFixed(1)} كم', style: AppTextStyles.caption),
+                      Text(
+                        '${technician.distanceKm.toStringAsFixed(1)} كم',
+                        style: AppTextStyles.caption,
+                      ),
                     ],
                   ),
                   const SizedBox(height: 6),
@@ -93,10 +122,13 @@ class _Avatar extends StatelessWidget {
       children: [
         CircleAvatar(
           radius: 26,
-          backgroundColor: AppColors.primary.withOpacity(0.1),
+          backgroundColor: AppColors.primary.withValues(alpha: 0.1),
           child: Text(
             label,
-            style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
+            style: const TextStyle(
+              color: AppColors.primary,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ),
         Positioned(

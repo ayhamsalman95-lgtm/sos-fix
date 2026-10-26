@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../models/service_model.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
@@ -9,11 +10,7 @@ class ServiceCard extends StatelessWidget {
   final ServiceModel service;
   final VoidCallback onTap;
 
-  const ServiceCard({
-    super.key,
-    required this.service,
-    required this.onTap,
-  });
+  const ServiceCard({super.key, required this.service, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -26,10 +23,7 @@ class ServiceCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: AppColors.border),
         ),
-        padding: const EdgeInsets.symmetric(
-          vertical: 8,
-          horizontal: 6,
-        ),
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
@@ -38,14 +32,10 @@ class ServiceCard extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.08),
+                color: AppColors.primary.withValues(alpha: 0.08),
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                service.icon,
-                color: AppColors.primary,
-                size: 22,
-              ),
+              child: Icon(service.icon, color: AppColors.primary, size: 22),
             ),
             const SizedBox(height: 5),
             Flexible(
@@ -66,4 +56,3 @@ class ServiceCard extends StatelessWidget {
     );
   }
 }
-

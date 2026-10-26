@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../models/order_model.dart';
 import '../../services/mock_repository.dart';
 import '../../theme/app_colors.dart';
@@ -39,7 +40,9 @@ class _RequestStatusScreenState extends State<RequestStatusScreen> {
     final order = MockRepository.instance.getOrderById(widget.args.orderId);
 
     if (order == null) {
-      return const Scaffold(body: Center(child: Text('لم يتم العثور على الطلب')));
+      return const Scaffold(
+        body: Center(child: Text('لم يتم العثور على الطلب')),
+      );
     }
 
     final service = MockRepository.instance.getServiceById(order.serviceId);
@@ -57,17 +60,29 @@ class _RequestStatusScreenState extends State<RequestStatusScreen> {
                 margin: const EdgeInsets.only(bottom: AppConstants.spacingMd),
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: AppColors.success.withOpacity(0.08),
+                  color: AppColors.success.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AppColors.success.withOpacity(0.3)),
+                  border: Border.all(
+                    color: AppColors.success.withValues(alpha: 0.3),
+                  ),
                 ),
                 child: Column(
                   children: [
-                    const Icon(Icons.check_circle, color: AppColors.success, size: 36),
+                    const Icon(
+                      Icons.check_circle,
+                      color: AppColors.success,
+                      size: 36,
+                    ),
                     const SizedBox(height: 8),
-                    const Text('تم إرسال طلبك بنجاح', style: AppTextStyles.heading3),
+                    const Text(
+                      'تم إرسال طلبك بنجاح',
+                      style: AppTextStyles.heading3,
+                    ),
                     const SizedBox(height: 4),
-                    Text('رقم الطلب: ${order.requestNumber}', style: AppTextStyles.bodySecondary),
+                    Text(
+                      'رقم الطلب: ${order.requestNumber}',
+                      style: AppTextStyles.bodySecondary,
+                    ),
                   ],
                 ),
               ),
@@ -93,7 +108,8 @@ class _RequestStatusScreenState extends State<RequestStatusScreen> {
                   _InfoRow(label: 'المشكلة', value: order.problemDescription),
                   _InfoRow(label: 'العنوان', value: order.address),
                   _InfoRow(label: 'الوقت المفضل', value: order.preferredTime),
-                  if (order.notes.isNotEmpty) _InfoRow(label: 'ملاحظات', value: order.notes),
+                  if (order.notes.isNotEmpty)
+                    _InfoRow(label: 'ملاحظات', value: order.notes),
                 ],
               ),
             ),
@@ -101,7 +117,10 @@ class _RequestStatusScreenState extends State<RequestStatusScreen> {
             Text('تتبع الطلب', style: AppTextStyles.heading3),
             const SizedBox(height: AppConstants.spacingMd),
             if (order.status == OrderStatus.cancelled)
-              const Text('تم إلغاء هذا الطلب', style: TextStyle(color: AppColors.danger))
+              const Text(
+                'تم إلغاء هذا الطلب',
+                style: TextStyle(color: AppColors.danger),
+              )
             else
               Column(
                 children: List.generate(_steps.length, (index) {
@@ -115,7 +134,8 @@ class _RequestStatusScreenState extends State<RequestStatusScreen> {
                 }),
               ),
             const SizedBox(height: AppConstants.spacingLg),
-            if (order.status != OrderStatus.completed && order.status != OrderStatus.cancelled)
+            if (order.status != OrderStatus.completed &&
+                order.status != OrderStatus.cancelled)
               PrimaryButton(
                 label: 'محاكاة: تقدم الطلب للحالة التالية',
                 icon: Icons.fast_forward,
@@ -154,7 +174,11 @@ class _InfoRow extends StatelessWidget {
           Text(label, style: AppTextStyles.bodySecondary),
           const SizedBox(width: 12),
           Flexible(
-            child: Text(value, style: AppTextStyles.body, textAlign: TextAlign.left),
+            child: Text(
+              value,
+              style: AppTextStyles.body,
+              textAlign: TextAlign.left,
+            ),
           ),
         ],
       ),
@@ -167,7 +191,11 @@ class _TimelineTile extends StatelessWidget {
   final bool done;
   final bool isLast;
 
-  const _TimelineTile({required this.label, required this.done, required this.isLast});
+  const _TimelineTile({
+    required this.label,
+    required this.done,
+    required this.isLast,
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../services/mock_repository.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
@@ -21,12 +22,16 @@ class OrdersScreen extends StatelessWidget {
       body: SafeArea(
         child: orders.isEmpty
             ? const Center(
-                child: Text('لا توجد طلبات حتى الآن', style: AppTextStyles.bodySecondary),
+                child: Text(
+                  'لا توجد طلبات حتى الآن',
+                  style: AppTextStyles.bodySecondary,
+                ),
               )
             : ListView.separated(
                 padding: const EdgeInsets.all(AppConstants.spacingMd),
                 itemCount: orders.length,
-                separatorBuilder: (_, __) => const SizedBox(height: AppConstants.spacingSm),
+                separatorBuilder: (_, __) =>
+                    const SizedBox(height: AppConstants.spacingSm),
                 itemBuilder: (context, index) {
                   final order = orders[index];
                   final service = repo.getServiceById(order.serviceId);
@@ -50,9 +55,15 @@ class OrdersScreen extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(order.requestNumber, style: AppTextStyles.heading3),
+                                Text(
+                                  order.requestNumber,
+                                  style: AppTextStyles.heading3,
+                                ),
                                 const SizedBox(height: 4),
-                                Text(service?.nameAr ?? '-', style: AppTextStyles.bodySecondary),
+                                Text(
+                                  service?.nameAr ?? '-',
+                                  style: AppTextStyles.bodySecondary,
+                                ),
                                 const SizedBox(height: 4),
                                 Text(
                                   order.problemDescription,

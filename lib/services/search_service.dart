@@ -15,7 +15,8 @@ class SearchService {
     final results = <ServiceModel>[];
 
     for (final service in mockServices) {
-      final matchesName = service.nameAr.contains(query) || query.contains(service.nameAr);
+      final matchesName =
+          service.nameAr.contains(query) || query.contains(service.nameAr);
 
       final matchesKeyword = service.keywords.any(
         (keyword) => keyword.contains(query) || query.contains(keyword),

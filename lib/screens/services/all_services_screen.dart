@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../models/service_model.dart';
 import '../../services/mock_repository.dart';
 import '../../services/search_service.dart';
@@ -29,8 +30,9 @@ class _AllServicesScreenState extends State<AllServicesScreen> {
 
   void _onSearchChanged(String value) {
     setState(() {
-      _searchResults =
-          value.trim().isEmpty ? null : SearchService.search(value);
+      _searchResults = value.trim().isEmpty
+          ? null
+          : SearchService.search(value);
     });
   }
 
@@ -58,10 +60,7 @@ class _AllServicesScreenState extends State<AllServicesScreen> {
             24,
           ),
           children: [
-            Text(
-              'ماذا تحتاج؟',
-              style: AppTextStyles.heading1,
-            ),
+            Text('ماذا تحتاج؟', style: AppTextStyles.heading1),
             const SizedBox(height: 4),
             Text(
               'اختر الخدمة التي تحتاجها وسنساعدك في الوصول إلى فني.',
@@ -78,10 +77,7 @@ class _AllServicesScreenState extends State<AllServicesScreen> {
             const SizedBox(height: 24),
 
             if (_searchResults != null) ...[
-              Text(
-                'نتائج البحث',
-                style: AppTextStyles.heading3,
-              ),
+              Text('نتائج البحث', style: AppTextStyles.heading3),
               const SizedBox(height: 12),
               if (_searchResults!.isEmpty)
                 Container(
@@ -91,24 +87,18 @@ class _AllServicesScreenState extends State<AllServicesScreen> {
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: AppColors.border),
                   ),
-                  child: const Center(
-                    child: Text('لا توجد نتائج مطابقة'),
-                  ),
+                  child: const Center(child: Text('لا توجد نتائج مطابقة')),
                 )
               else
                 _ServiceGrid(services: _searchResults!),
             ] else ...[
-              const SectionHeader(
-                title: AppConstants.quickServices,
-              ),
+              const SectionHeader(title: AppConstants.quickServices),
               const SizedBox(height: 12),
               _ServiceGrid(services: popular),
 
               const SizedBox(height: 28),
 
-              const SectionHeader(
-                title: 'خدمات إضافية',
-              ),
+              const SectionHeader(title: 'خدمات إضافية'),
               const SizedBox(height: 12),
               _ServiceGrid(services: additional),
             ],
@@ -122,9 +112,7 @@ class _AllServicesScreenState extends State<AllServicesScreen> {
 class _ServiceGrid extends StatelessWidget {
   final List<ServiceModel> services;
 
-  const _ServiceGrid({
-    required this.services,
-  });
+  const _ServiceGrid({required this.services});
 
   @override
   Widget build(BuildContext context) {
@@ -132,8 +120,7 @@ class _ServiceGrid extends StatelessWidget {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: services.length,
-      gridDelegate:
-          const SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 4,
         mainAxisSpacing: 10,
         crossAxisSpacing: 10,

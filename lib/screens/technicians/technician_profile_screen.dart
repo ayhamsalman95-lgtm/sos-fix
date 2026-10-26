@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../models/service_model.dart';
 import '../../models/technician_model.dart';
 import '../../services/mock_repository.dart';
@@ -20,9 +21,14 @@ class TechnicianProfileScreen extends StatelessWidget {
       context: context,
       builder: (_) => AlertDialog(
         title: const Text('اتصال'),
-        content: Text('سيتم الاتصال بـ $name (محاكاة - لا يوجد اتصال حقيقي في هذا الإصدار).'),
+        content: Text(
+          'سيتم الاتصال بـ $name (محاكاة - لا يوجد اتصال حقيقي في هذا الإصدار).',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('حسناً')),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('حسناً'),
+          ),
         ],
       ),
     );
@@ -34,7 +40,9 @@ class TechnicianProfileScreen extends StatelessWidget {
     final t = repo.getTechnicianById(technicianId);
 
     if (t == null) {
-      return const Scaffold(body: Center(child: Text('لم يتم العثور على الفني')));
+      return const Scaffold(
+        body: Center(child: Text('لم يتم العثور على الفني')),
+      );
     }
 
     final reviews = repo.getReviewsForTechnician(technicianId);
@@ -54,10 +62,14 @@ class TechnicianProfileScreen extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 44,
-                    backgroundColor: AppColors.primary.withOpacity(0.1),
+                    backgroundColor: AppColors.primary.withValues(alpha: 0.1),
                     child: Text(
                       t.avatarLabel,
-                      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.primary),
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -67,7 +79,11 @@ class TechnicianProfileScreen extends StatelessWidget {
                       Text(t.name, style: AppTextStyles.heading2),
                       if (t.verified) ...[
                         const SizedBox(width: 6),
-                        const Icon(Icons.verified, color: AppColors.verifiedBadge, size: 20),
+                        const Icon(
+                          Icons.verified,
+                          color: AppColors.verifiedBadge,
+                          size: 20,
+                        ),
                       ],
                     ],
                   ),
@@ -80,9 +96,16 @@ class TechnicianProfileScreen extends StatelessWidget {
                       RatingStars(rating: t.rating, size: 18),
                       const SizedBox(width: 16),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
-                          color: (t.available ? AppColors.success : AppColors.textSecondary).withOpacity(0.1),
+                          color:
+                              (t.available
+                                      ? AppColors.success
+                                      : AppColors.textSecondary)
+                                  .withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
@@ -90,7 +113,9 @@ class TechnicianProfileScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: t.available ? AppColors.success : AppColors.textSecondary,
+                            color: t.available
+                                ? AppColors.success
+                                : AppColors.textSecondary,
                           ),
                         ),
                       ),
@@ -120,10 +145,16 @@ class TechnicianProfileScreen extends StatelessWidget {
               }).toList(),
             ),
             const SizedBox(height: AppConstants.spacingLg),
-            Text('التقييمات (${reviews.length})', style: AppTextStyles.heading3),
+            Text(
+              'التقييمات (${reviews.length})',
+              style: AppTextStyles.heading3,
+            ),
             const SizedBox(height: 10),
             if (reviews.isEmpty)
-              const Text('لا توجد تقييمات بعد', style: AppTextStyles.bodySecondary)
+              const Text(
+                'لا توجد تقييمات بعد',
+                style: AppTextStyles.bodySecondary,
+              )
             else
               ...reviews.map(
                 (r) => Container(
@@ -140,7 +171,12 @@ class TechnicianProfileScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(r.customerName, style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w600)),
+                          Text(
+                            r.customerName,
+                            style: AppTextStyles.body.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                           RatingStars(rating: r.rating, size: 13),
                         ],
                       ),
@@ -175,7 +211,11 @@ class TechnicianProfileScreen extends StatelessWidget {
                   isOutlined: true,
                   onPressed: () {
                     final thread = repo.getOrCreateThreadForTechnician(t.id);
-                    Navigator.pushNamed(context, AppRoutes.chat, arguments: thread.id);
+                    Navigator.pushNamed(
+                      context,
+                      AppRoutes.chat,
+                      arguments: thread.id,
+                    );
                   },
                 ),
               ),
@@ -187,7 +227,10 @@ class TechnicianProfileScreen extends StatelessWidget {
         onPressed: () => Navigator.pushNamed(
           context,
           AppRoutes.serviceRequest,
-          arguments: ServiceRequestArgs(serviceId: t.primaryServiceId, technicianId: t.id),
+          arguments: ServiceRequestArgs(
+            serviceId: t.primaryServiceId,
+            technicianId: t.id,
+          ),
         ),
         backgroundColor: AppColors.primary,
         icon: const Icon(Icons.send, color: Colors.white),
@@ -216,7 +259,10 @@ class _StatsRow extends StatelessWidget {
           _divider(),
           _StatItem(label: 'أعمال منجزة', value: '${t.completedJobs}'),
           _divider(),
-          _StatItem(label: 'المسافة', value: '${t.distanceKm.toStringAsFixed(1)} كم'),
+          _StatItem(
+            label: 'المسافة',
+            value: '${t.distanceKm.toStringAsFixed(1)} كم',
+          ),
         ],
       ),
     );

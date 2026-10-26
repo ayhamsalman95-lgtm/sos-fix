@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../services/mock_repository.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
@@ -10,10 +11,7 @@ import '../../widgets/technician_card.dart';
 class TechnicianListScreen extends StatelessWidget {
   final String serviceId;
 
-  const TechnicianListScreen({
-    super.key,
-    required this.serviceId,
-  });
+  const TechnicianListScreen({super.key, required this.serviceId});
 
   @override
   Widget build(BuildContext context) {
@@ -28,9 +26,7 @@ class TechnicianListScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           serviceName,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
       ),
@@ -54,10 +50,7 @@ class TechnicianListScreen extends StatelessWidget {
                   100,
                 ),
                 children: [
-                  Text(
-                    'فنيون ${serviceName}',
-                    style: AppTextStyles.heading1,
-                  ),
+                  Text('فنيون ${serviceName}', style: AppTextStyles.heading1),
                   const SizedBox(height: 5),
                   Text(
                     '${technicians.length} فني متاح لخدمتك',
@@ -87,20 +80,12 @@ class TechnicianListScreen extends StatelessWidget {
         onPressed: () => Navigator.pushNamed(
           context,
           AppRoutes.serviceRequest,
-          arguments: ServiceRequestArgs(
-            serviceId: serviceId,
-          ),
+          arguments: ServiceRequestArgs(serviceId: serviceId),
         ),
-        icon: const Icon(
-          Icons.flash_on,
-          color: Colors.white,
-        ),
+        icon: const Icon(Icons.flash_on, color: Colors.white),
         label: const Text(
           'طلب سريع',
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
       ),
     );

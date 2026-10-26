@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../services/theme_controller.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
@@ -19,9 +20,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final currentMode = ThemeController.mode.value;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('الإعدادات'),
-      ),
+      appBar: AppBar(title: const Text('الإعدادات')),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(AppConstants.spacingMd),
@@ -33,10 +32,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onChanged: (v) {
                     setState(() => _notifications = v);
                   },
-                  title: const Text(
-                    'الإشعارات',
-                    style: AppTextStyles.body,
-                  ),
+                  title: const Text('الإشعارات', style: AppTextStyles.body),
                   subtitle: const Text(
                     'تنبيهات حالة الطلب والرسائل',
                     style: AppTextStyles.caption,
@@ -49,10 +45,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     Icons.palette_outlined,
                     color: AppColors.primary,
                   ),
-                  title: const Text(
-                    'المظهر',
-                    style: AppTextStyles.body,
-                  ),
+                  title: const Text('المظهر', style: AppTextStyles.body),
                   subtitle: Text(
                     _themeModeName(currentMode),
                     style: AppTextStyles.caption,
@@ -70,25 +63,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     Icons.language_outlined,
                     color: AppColors.primary,
                   ),
-                  title: Text(
-                    'اللغة',
-                    style: AppTextStyles.body,
-                  ),
-                  trailing: Text(
-                    'العربية',
-                    style: AppTextStyles.bodySecondary,
-                  ),
+                  title: Text('اللغة', style: AppTextStyles.body),
+                  trailing: Text('العربية', style: AppTextStyles.bodySecondary),
                 ),
                 const Divider(height: 1),
                 const ListTile(
-                  leading: Icon(
-                    Icons.info_outline,
-                    color: AppColors.primary,
-                  ),
-                  title: Text(
-                    'عن التطبيق',
-                    style: AppTextStyles.body,
-                  ),
+                  leading: Icon(Icons.info_outline, color: AppColors.primary),
+                  title: Text('عن التطبيق', style: AppTextStyles.body),
                   trailing: Text(
                     '${AppConstants.appName} v1.0',
                     style: AppTextStyles.bodySecondary,
@@ -100,10 +81,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     Icons.privacy_tip_outlined,
                     color: AppColors.primary,
                   ),
-                  title: Text(
-                    'سياسة الخصوصية',
-                    style: AppTextStyles.body,
-                  ),
+                  title: Text('سياسة الخصوصية', style: AppTextStyles.body),
                 ),
               ],
             ),
@@ -131,9 +109,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       context: context,
       backgroundColor: Theme.of(context).colorScheme.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(20),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) {
         return SafeArea(
@@ -146,10 +122,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   padding: EdgeInsets.all(12),
                   child: Text(
                     'اختيار المظهر',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                 ),
                 RadioListTile<ThemeMode>(
@@ -203,9 +176,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 class _SectionCard extends StatelessWidget {
   final List<Widget> children;
 
-  const _SectionCard({
-    required this.children,
-  });
+  const _SectionCard({required this.children});
 
   @override
   Widget build(BuildContext context) {
@@ -218,9 +189,7 @@ class _SectionCard extends StatelessWidget {
         ),
       ),
       clipBehavior: Clip.antiAlias,
-      child: Column(
-        children: children,
-      ),
+      child: Column(children: children),
     );
   }
 }

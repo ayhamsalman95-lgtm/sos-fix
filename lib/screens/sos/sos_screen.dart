@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../services/mock_repository.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
@@ -26,14 +27,21 @@ class SosScreen extends StatelessWidget {
         child: Column(
           children: [
             const Padding(
-              padding: EdgeInsets.symmetric(horizontal: AppConstants.spacingMd, vertical: AppConstants.spacingMd),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppConstants.spacingMd,
+                vertical: AppConstants.spacingMd,
+              ),
               child: Column(
                 children: [
                   Text('🚨', style: TextStyle(fontSize: 46)),
                   SizedBox(height: 10),
                   Text(
                     'اختر نوع المشكلة الطارئة',
-                    style: TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 19,
+                      fontWeight: FontWeight.bold,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: 6),
@@ -68,13 +76,18 @@ class SosScreen extends StatelessWidget {
                       onTap: () => Navigator.pushNamed(
                         context,
                         AppRoutes.serviceRequest,
-                        arguments: ServiceRequestArgs(serviceId: service.id, isEmergency: true),
+                        arguments: ServiceRequestArgs(
+                          serviceId: service.id,
+                          isEmergency: true,
+                        ),
                       ),
                       child: Container(
                         decoration: BoxDecoration(
                           color: AppColors.surface,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: AppColors.sos.withOpacity(0.25)),
+                          border: Border.all(
+                            color: AppColors.sos.withValues(alpha: 0.25),
+                          ),
                         ),
                         padding: const EdgeInsets.all(12),
                         child: Row(
@@ -83,17 +96,23 @@ class SosScreen extends StatelessWidget {
                               width: 40,
                               height: 40,
                               decoration: BoxDecoration(
-                                color: AppColors.sos.withOpacity(0.1),
+                                color: AppColors.sos.withValues(alpha: 0.1),
                                 shape: BoxShape.circle,
                               ),
                               alignment: Alignment.center,
-                              child: Icon(service.icon, color: AppColors.sos, size: 20),
+                              child: Icon(
+                                service.icon,
+                                color: AppColors.sos,
+                                size: 20,
+                              ),
                             ),
                             const SizedBox(width: 10),
                             Expanded(
                               child: Text(
                                 service.nameAr,
-                                style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w600),
+                                style: AppTextStyles.body.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                ),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                               ),

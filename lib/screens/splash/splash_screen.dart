@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../theme/app_colors.dart';
 import '../../utils/constants.dart';
 import '../../utils/routes.dart';
@@ -59,7 +60,10 @@ class _SplashScreenState extends State<SplashScreen> {
             const SizedBox(
               width: 26,
               height: 26,
-              child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5),
+              child: CircularProgressIndicator(
+                color: Colors.white,
+                strokeWidth: 2.5,
+              ),
             ),
           ],
         ),

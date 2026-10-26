@@ -67,7 +67,14 @@ final List<TechnicianModel> mockTechnicians = [
     name: 'فهد الدوسري',
     profession: 'ميكانيكي سيارات',
     primaryServiceId: 'cars',
-    serviceIds: ['cars', 'mobile_mechanic', 'battery_change', 'tire_change', 'car_towing', 'oil_change'],
+    serviceIds: [
+      'cars',
+      'mobile_mechanic',
+      'battery_change',
+      'tire_change',
+      'car_towing',
+      'oil_change',
+    ],
     rating: 4.7,
     completedJobs: 289,
     distanceKm: 1.9,
@@ -89,7 +96,8 @@ final List<TechnicianModel> mockTechnicians = [
     verified: true,
     available: true,
     experienceYears: 5,
-    description: 'يقدم خدمات صيانة منزلية شاملة تشمل الدهان والجبس وإصلاحات متنوعة.',
+    description:
+        'يقدم خدمات صيانة منزلية شاملة تشمل الدهان والجبس وإصلاحات متنوعة.',
     avatarLabel: 'ن ق',
   ),
   const TechnicianModel(
@@ -104,7 +112,8 @@ final List<TechnicianModel> mockTechnicians = [
     verified: true,
     available: true,
     experienceYears: 9,
-    description: 'تفصيل وتركيب وإصلاح جميع أنواع الأثاث الخشبي بجودة واحترافية عالية.',
+    description:
+        'تفصيل وتركيب وإصلاح جميع أنواع الأثاث الخشبي بجودة واحترافية عالية.',
     avatarLabel: 'ي غ',
   ),
   const TechnicianModel(
@@ -119,15 +128,14 @@ final List<TechnicianModel> mockTechnicians = [
     verified: false,
     available: true,
     experienceYears: 3,
-    description: 'تركيب وإصلاح الزجاج والألمنيوم للنوافذ والواجهات بأسعار مناسبة.',
+    description:
+        'تركيب وإصلاح الزجاج والألمنيوم للنوافذ والواجهات بأسعار مناسبة.',
     avatarLabel: 'ت ع',
   ),
 ];
 
 List<TechnicianModel> getTechniciansForService(String serviceId) {
-  return mockTechnicians
-      .where((t) => t.serviceIds.contains(serviceId))
-      .toList()
+  return mockTechnicians.where((t) => t.serviceIds.contains(serviceId)).toList()
     ..sort((a, b) => a.distanceKm.compareTo(b.distanceKm));
 }
 

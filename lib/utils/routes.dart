@@ -94,8 +94,5 @@ class RequestStatusArgs {
   final String orderId;
   final bool justSubmitted;
 
-  const RequestStatusArgs({
-    required this.orderId,
-    this.justSubmitted = false,
-  });
+  const RequestStatusArgs({required this.orderId, this.justSubmitted = false});
 }

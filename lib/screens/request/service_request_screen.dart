@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../services/mock_repository.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
@@ -85,9 +86,11 @@ class _ServiceRequestScreenState extends State<ServiceRequestScreen> {
                   margin: const EdgeInsets.only(bottom: AppConstants.spacingMd),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppColors.sos.withOpacity(0.08),
+                    color: AppColors.sos.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.sos.withOpacity(0.3)),
+                    border: Border.all(
+                      color: AppColors.sos.withValues(alpha: 0.3),
+                    ),
                   ),
                   child: const Row(
                     children: [
@@ -96,7 +99,10 @@ class _ServiceRequestScreenState extends State<ServiceRequestScreen> {
                       Expanded(
                         child: Text(
                           'طلب طارئ - سيتم إعطاؤه أولوية في الاستجابة',
-                          style: TextStyle(color: AppColors.sosDark, fontWeight: FontWeight.w600),
+                          style: TextStyle(
+                            color: AppColors.sosDark,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ],
@@ -107,7 +113,10 @@ class _ServiceRequestScreenState extends State<ServiceRequestScreen> {
               DropdownButtonFormField<String>(
                 value: _selectedServiceId,
                 items: services
-                    .map((s) => DropdownMenuItem(value: s.id, child: Text(s.nameAr)))
+                    .map(
+                      (s) =>
+                          DropdownMenuItem(value: s.id, child: Text(s.nameAr)),
+                    )
                     .toList(),
                 onChanged: (value) {
                   if (value != null) setState(() => _selectedServiceId = value);
@@ -120,8 +129,12 @@ class _ServiceRequestScreenState extends State<ServiceRequestScreen> {
                 controller: _problemController,
                 maxLines: 3,
                 textAlign: TextAlign.right,
-                decoration: const InputDecoration(hintText: 'اشرح المشكلة بإيجاز...'),
-                validator: (v) => (v == null || v.trim().isEmpty) ? 'الرجاء وصف المشكلة' : null,
+                decoration: const InputDecoration(
+                  hintText: 'اشرح المشكلة بإيجاز...',
+                ),
+                validator: (v) => (v == null || v.trim().isEmpty)
+                    ? 'الرجاء وصف المشكلة'
+                    : null,
               ),
               const SizedBox(height: AppConstants.spacingMd),
 
@@ -130,7 +143,9 @@ class _ServiceRequestScreenState extends State<ServiceRequestScreen> {
                 controller: _nameController,
                 textAlign: TextAlign.right,
                 decoration: const InputDecoration(hintText: 'اسمك الكامل'),
-                validator: (v) => (v == null || v.trim().isEmpty) ? 'الرجاء إدخال الاسم' : null,
+                validator: (v) => (v == null || v.trim().isEmpty)
+                    ? 'الرجاء إدخال الاسم'
+                    : null,
               ),
               const SizedBox(height: AppConstants.spacingMd),
 
@@ -140,7 +155,9 @@ class _ServiceRequestScreenState extends State<ServiceRequestScreen> {
                 keyboardType: TextInputType.phone,
                 textAlign: TextAlign.right,
                 decoration: const InputDecoration(hintText: '05xxxxxxxx'),
-                validator: (v) => (v == null || v.trim().isEmpty) ? 'الرجاء إدخال رقم الجوال' : null,
+                validator: (v) => (v == null || v.trim().isEmpty)
+                    ? 'الرجاء إدخال رقم الجوال'
+                    : null,
               ),
               const SizedBox(height: AppConstants.spacingMd),
 
@@ -149,7 +166,9 @@ class _ServiceRequestScreenState extends State<ServiceRequestScreen> {
                 controller: _addressController,
                 textAlign: TextAlign.right,
                 decoration: const InputDecoration(hintText: 'الحي، المدينة'),
-                validator: (v) => (v == null || v.trim().isEmpty) ? 'الرجاء إدخال العنوان' : null,
+                validator: (v) => (v == null || v.trim().isEmpty)
+                    ? 'الرجاء إدخال العنوان'
+                    : null,
               ),
               const SizedBox(height: AppConstants.spacingMd),
 
