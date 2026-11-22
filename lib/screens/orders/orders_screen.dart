@@ -30,7 +30,7 @@ class OrdersScreen extends StatelessWidget {
             : ListView.separated(
                 padding: const EdgeInsets.all(AppConstants.spacingMd),
                 itemCount: orders.length,
-                separatorBuilder: (_, __) =>
+                separatorBuilder: (_, _) =>
                     const SizedBox(height: AppConstants.spacingSm),
                 itemBuilder: (context, index) {
                   final order = orders[index];

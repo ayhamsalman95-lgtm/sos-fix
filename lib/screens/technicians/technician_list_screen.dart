@@ -50,7 +50,7 @@ class TechnicianListScreen extends StatelessWidget {
                   100,
                 ),
                 children: [
-                  Text('فنيون ${serviceName}', style: AppTextStyles.heading1),
+                  Text('فنيون $serviceName', style: AppTextStyles.heading1),
                   const SizedBox(height: 5),
                   Text(
                     '${technicians.length} فني متاح لخدمتك',

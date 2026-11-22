@@ -111,7 +111,7 @@ class _ServiceRequestScreenState extends State<ServiceRequestScreen> {
               Text('نوع الخدمة', style: AppTextStyles.heading3),
               const SizedBox(height: 8),
               DropdownButtonFormField<String>(
-                value: _selectedServiceId,
+                initialValue: _selectedServiceId,
                 items: services
                     .map(
                       (s) =>
