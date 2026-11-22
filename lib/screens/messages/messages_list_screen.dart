@@ -36,7 +36,7 @@ class MessagesListScreen extends StatelessWidget {
             : ListView.separated(
                 padding: const EdgeInsets.all(AppConstants.spacingMd),
                 itemCount: threads.length,
-                separatorBuilder: (_, __) =>
+                separatorBuilder: (_, _) =>
                     const SizedBox(height: AppConstants.spacingSm),
                 itemBuilder: (context, index) {
                   final thread = threads[index];
