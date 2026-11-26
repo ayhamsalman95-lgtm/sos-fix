@@ -144,12 +144,13 @@ class _MenuTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.surface,
+      child: Material(
+        color: AppColors.surface,
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.border),
+          side: BorderSide(color: AppColors.border),
         ),
+        clipBehavior: Clip.antiAlias,
         child: ListTile(
           leading: Icon(icon, color: color ?? AppColors.textPrimary),
           title: Text(label, style: AppTextStyles.body.copyWith(color: color)),
