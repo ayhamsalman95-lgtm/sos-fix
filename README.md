@@ -1,17 +1,57 @@
-# test_app3
+# SOS FIX Demo
 
-A new Flutter project.
+**SOS FIX Demo** نسخة عرض تجريبية (Demo) من تطبيق **SOS FIX**، وهو تطبيق يربط العملاء بالفنيين ومزودي الخدمات للمشكلات المنزلية والتقنية وخدمات السيارات.
 
-## Getting Started
+## الغرض من النسخة التجريبية
 
-This project is a starting point for a Flutter application.
+تهدف هذه النسخة إلى عرض:
 
-A few resources to get you started if this is your first Flutter project:
+- الخدمات المتاحة وتصنيفاتها، والبحث عنها.
+- قائمة الفنيين وملفاتهم الشخصية.
+- نموذج طلب الخدمة وشاشات حالة الطلب.
+- المحادثات والرسائل داخل التطبيق.
+- الملف الشخصي والإعدادات.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## تنبيه مهم
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- **جميع البيانات تجريبية (Mock Data)**، ومنها الفنيون وأسماؤهم وتقييماتهم وتعليقاتهم والمحادثات والطلبات. هي بيانات محلية مضمّنة في التطبيق، ولا تمثل أشخاصاً أو خدمات حقيقية.
+- **لا تُرسل أي طلبات خدمة حقيقية.** إنشاء طلب في هذه النسخة ينشئ سجلاً تجريبياً داخل التطبيق فقط، ولا يصل إلى أي فني.
+- **لا يوجد اتصال بخادم أو قاعدة بيانات أو أي خدمة خارجية.** التطبيق يعمل محلياً بالكامل.
+- ميزات مثل الاتصال بالفني والإشعارات وتسجيل الدخول وإرسال طلب طوارئ فعلي **غير متاحة** في هذه النسخة.
+- هذا التطبيق **ليس خدمة طوارئ**. في الحالات الخطرة، اتصل بأرقام الطوارئ المحلية.
+
+## تشغيل التطبيق
+
+المتطلبات: Flutter SDK مع الإصدار المحدد في `pubspec.yaml`، وAndroid SDK لبناء نسخة أندرويد.
+
+```bash
+flutter pub get
+flutter run
+```
+
+لبناء نسخة تجريبية قابلة للتثبيت على أندرويد:
+
+```bash
+flutter build apk --debug
+```
+
+## تشغيل الاختبارات والتحليل
+
+```bash
+flutter analyze
+flutter test
+```
+
+## إعادة ضبط العرض
+
+لإعادة التطبيق إلى حالته الأولية قبل عرض جديد، أغلق التطبيق تماماً ثم أعد تشغيله. جميع البيانات تُبنى من جديد عند كل تشغيل، لأن النسخة التجريبية لا تحفظ أي بيانات بين الجلسات.
+
+## بنية المشروع
+
+- `lib/screens/`: شاشات التطبيق.
+- `lib/data/`: بيانات الخدمات والفنيين والطلبات والمحادثات (تجريبية).
+- `lib/models/`: نماذج البيانات.
+- `lib/services/`: مستودع البيانات التجريبي وخدمة البحث والسمة.
+- `lib/theme/`: الألوان والخطوط والسمات.
+- `lib/utils/`: المسارات والثوابت.
+- `lib/widgets/`: عناصر واجهة مشتركة.

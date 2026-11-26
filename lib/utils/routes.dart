@@ -13,6 +13,8 @@ import '../screens/messages/chat_screen.dart';
 import '../screens/profile/customer_profile_screen.dart';
 import '../screens/settings/settings_screen.dart';
 import '../screens/sos/sos_screen.dart';
+import '../screens/not_found/not_found_screen.dart';
+import '../services/mock_repository.dart';
 
 /// Route name constants. Screens that need data are passed arguments
 /// via [RouteSettings.arguments] and read them back with [RouteArgs].
@@ -33,7 +35,11 @@ class AppRoutes {
   static const String settings = '/settings';
   static const String sos = '/sos';
 
+  /// Builds the page for [settings]. Unknown routes, and routes whose
+  /// arguments are missing, of the wrong type, or refer to data that does
+  /// not exist, show [NotFoundScreen] instead of throwing.
   static Route<dynamic> generateRoute(RouteSettings settings) {
+    final arguments = settings.arguments;
     switch (settings.name) {
       case splash:
         return _page(const SplashScreen());
@@ -42,23 +48,34 @@ class AppRoutes {
       case allServices:
         return _page(const AllServicesScreen());
       case technicianList:
-        final serviceId = settings.arguments as String;
+        final serviceId = _nonEmptyString(arguments);
+        if (serviceId == null) return _notFound();
         return _page(TechnicianListScreen(serviceId: serviceId));
       case technicianProfile:
-        final technicianId = settings.arguments as String;
+        final technicianId = _nonEmptyString(arguments);
+        if (technicianId == null) return _notFound();
         return _page(TechnicianProfileScreen(technicianId: technicianId));
       case serviceRequest:
-        final args = settings.arguments as ServiceRequestArgs;
-        return _page(ServiceRequestScreen(args: args));
+        if (arguments is! ServiceRequestArgs ||
+            !_isKnownService(arguments.serviceId)) {
+          return _notFound();
+        }
+        return _page(ServiceRequestScreen(args: arguments));
       case requestStatus:
-        final args = settings.arguments as RequestStatusArgs;
-        return _page(RequestStatusScreen(args: args));
+        if (arguments is! RequestStatusArgs ||
+            _nonEmptyString(arguments.orderId) == null) {
+          return _notFound();
+        }
+        return _page(RequestStatusScreen(args: arguments));
       case orders:
         return _page(const OrdersScreen());
       case messages:
         return _page(const MessagesListScreen());
       case chat:
-        final threadId = settings.arguments as String;
+        final threadId = _nonEmptyString(arguments);
+        if (threadId == null || !_isKnownThread(threadId)) {
+          return _notFound();
+        }
         return _page(ChatScreen(threadId: threadId));
       case profile:
         return _page(const CustomerProfileScreen());
@@ -67,12 +84,30 @@ class AppRoutes {
       case sos:
         return _page(const SosScreen());
       default:
-        return _page(const HomeScreen());
+        return _notFound();
     }
   }
 
   static MaterialPageRoute _page(Widget child) {
     return MaterialPageRoute(builder: (_) => child);
+  }
+
+  static MaterialPageRoute _notFound() {
+    return _page(const NotFoundScreen());
+  }
+
+  /// Returns [value] only if it is a non-empty string; otherwise null.
+  static String? _nonEmptyString(Object? value) {
+    if (value is String && value.trim().isNotEmpty) return value;
+    return null;
+  }
+
+  static bool _isKnownService(String id) {
+    return MockRepository.instance.getServiceById(id) != null;
+  }
+
+  static bool _isKnownThread(String id) {
+    return MockRepository.instance.getChatThreads().any((t) => t.id == id);
   }
 }
 
