@@ -15,6 +15,7 @@ import '../screens/settings/settings_screen.dart';
 import '../screens/sos/sos_screen.dart';
 import '../screens/not_found/not_found_screen.dart';
 import '../services/mock_repository.dart';
+import 'validators.dart';
 
 /// Route name constants. Screens that need data are passed arguments
 /// via [RouteSettings.arguments] and read them back with [RouteArgs].
@@ -49,21 +50,25 @@ class AppRoutes {
         return _page(const AllServicesScreen());
       case technicianList:
         final serviceId = _nonEmptyString(arguments);
-        if (serviceId == null) return _notFound();
+        if (serviceId == null || !_isKnownService(serviceId)) {
+          return _notFound();
+        }
         return _page(TechnicianListScreen(serviceId: serviceId));
       case technicianProfile:
         final technicianId = _nonEmptyString(arguments);
-        if (technicianId == null) return _notFound();
+        if (technicianId == null || !_isKnownTechnician(technicianId)) {
+          return _notFound();
+        }
         return _page(TechnicianProfileScreen(technicianId: technicianId));
       case serviceRequest:
         if (arguments is! ServiceRequestArgs ||
-            !_isKnownService(arguments.serviceId)) {
+            !_isValidServiceRequest(arguments)) {
           return _notFound();
         }
         return _page(ServiceRequestScreen(args: arguments));
       case requestStatus:
         if (arguments is! RequestStatusArgs ||
-            _nonEmptyString(arguments.orderId) == null) {
+            !_isKnownOrder(arguments.orderId)) {
           return _notFound();
         }
         return _page(RequestStatusScreen(args: arguments));
@@ -106,8 +111,28 @@ class AppRoutes {
     return MockRepository.instance.getServiceById(id) != null;
   }
 
+  static bool _isKnownTechnician(String id) {
+    return MockRepository.instance.getTechnicianById(id) != null;
+  }
+
+  static bool _isKnownOrder(String id) {
+    return MockRepository.instance.getOrderById(id) != null;
+  }
+
   static bool _isKnownThread(String id) {
     return MockRepository.instance.getChatThreads().any((t) => t.id == id);
+  }
+
+  /// A request is valid when its service exists and, if a technician was
+  /// chosen, that technician exists and provides the service.
+  static bool _isValidServiceRequest(ServiceRequestArgs args) {
+    if (!_isKnownService(args.serviceId)) return false;
+    final technicianId = args.technicianId;
+    if (technicianId == null) return true;
+    return technicianProvidesService(
+      MockRepository.instance.getTechnicianById(technicianId),
+      args.serviceId,
+    );
   }
 }
 

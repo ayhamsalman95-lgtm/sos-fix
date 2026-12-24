@@ -5,6 +5,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
 import '../../utils/constants.dart';
 import '../../utils/routes.dart';
+import '../../utils/validators.dart';
 import '../../widgets/primary_button.dart';
 
 /// Form used to submit a new service request, optionally pre-scoped
@@ -46,14 +47,33 @@ class _ServiceRequestScreenState extends State<ServiceRequestScreen> {
     super.dispose();
   }
 
+  /// Returns an Arabic message when the pre-selected technician does not
+  /// provide [serviceId], otherwise null. Used by the form and by [_submit].
+  String? _technicianServiceMessage(String? serviceId) {
+    final technicianId = widget.args.technicianId;
+    if (technicianId == null) return null;
+    final technician = MockRepository.instance.getTechnicianById(technicianId);
+    return technicianProvidesService(technician, serviceId ?? '')
+        ? null
+        : 'الفني المختار لا يقدم هذه الخدمة، يرجى اختيار خدمة أخرى.';
+  }
+
   void _submit() {
-    if (!_formKey.currentState!.validate()) return;
+    final isFormValid = _formKey.currentState?.validate() ?? false;
+    if (!isFormValid) return;
+
+    // Defensive re-check: never create a request for an inconsistent pair,
+    // even if the form validators were bypassed.
+    if (_technicianServiceMessage(_selectedServiceId) != null) return;
+    if (MockRepository.instance.getServiceById(_selectedServiceId) == null) {
+      return;
+    }
 
     final order = MockRepository.instance.submitOrder(
       serviceId: _selectedServiceId,
       technicianId: widget.args.technicianId,
       customerName: _nameController.text.trim(),
-      phone: _phoneController.text.trim(),
+      phone: normalizePhone(_phoneController.text),
       address: _addressController.text.trim(),
       preferredTime: _timeController.text.trim(),
       problemDescription: _problemController.text.trim(),
@@ -118,6 +138,7 @@ class _ServiceRequestScreenState extends State<ServiceRequestScreen> {
                           DropdownMenuItem(value: s.id, child: Text(s.nameAr)),
                     )
                     .toList(),
+                validator: _technicianServiceMessage,
                 onChanged: (value) {
                   if (value != null) setState(() => _selectedServiceId = value);
                 },
@@ -132,9 +153,12 @@ class _ServiceRequestScreenState extends State<ServiceRequestScreen> {
                 decoration: const InputDecoration(
                   hintText: 'اشرح المشكلة بإيجاز...',
                 ),
-                validator: (v) => (v == null || v.trim().isEmpty)
-                    ? 'الرجاء وصف المشكلة'
-                    : null,
+                validator: (v) => validateRequiredText(
+                  v,
+                  emptyMessage: 'الرجاء وصف المشكلة',
+                  shortMessage: 'يرجى كتابة وصف أوضح للمشكلة',
+                  minLength: 5,
+                ),
               ),
               const SizedBox(height: AppConstants.spacingMd),
 
@@ -143,9 +167,12 @@ class _ServiceRequestScreenState extends State<ServiceRequestScreen> {
                 controller: _nameController,
                 textAlign: TextAlign.right,
                 decoration: const InputDecoration(hintText: 'اسمك الكامل'),
-                validator: (v) => (v == null || v.trim().isEmpty)
-                    ? 'الرجاء إدخال الاسم'
-                    : null,
+                validator: (v) => validateRequiredText(
+                  v,
+                  emptyMessage: 'الرجاء إدخال الاسم',
+                  shortMessage: 'الاسم قصير جداً',
+                  minLength: 2,
+                ),
               ),
               const SizedBox(height: AppConstants.spacingMd),
 
@@ -155,9 +182,7 @@ class _ServiceRequestScreenState extends State<ServiceRequestScreen> {
                 keyboardType: TextInputType.phone,
                 textAlign: TextAlign.right,
                 decoration: const InputDecoration(hintText: '05xxxxxxxx'),
-                validator: (v) => (v == null || v.trim().isEmpty)
-                    ? 'الرجاء إدخال رقم الجوال'
-                    : null,
+                validator: validatePhone,
               ),
               const SizedBox(height: AppConstants.spacingMd),
 
@@ -166,9 +191,12 @@ class _ServiceRequestScreenState extends State<ServiceRequestScreen> {
                 controller: _addressController,
                 textAlign: TextAlign.right,
                 decoration: const InputDecoration(hintText: 'الحي، المدينة'),
-                validator: (v) => (v == null || v.trim().isEmpty)
-                    ? 'الرجاء إدخال العنوان'
-                    : null,
+                validator: (v) => validateRequiredText(
+                  v,
+                  emptyMessage: 'الرجاء إدخال العنوان',
+                  shortMessage: 'يرجى إدخال عنوان أوضح (الحي والمدينة)',
+                  minLength: 5,
+                ),
               ),
               const SizedBox(height: AppConstants.spacingMd),
 
