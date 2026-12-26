@@ -180,7 +180,7 @@ class AppTheme {
         ),
       ),
 
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: darkSurface,
         selectedItemColor: AppPalette.dark.brandForeground,
         unselectedItemColor: Color(0xFFBDBDBD),
