@@ -79,6 +79,7 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             theme: entry.$1,
+            themeAnimationDuration: Duration.zero,
             home: Scaffold(
               body: PrimaryButton(
                 label: 'إجراء طارئ',
@@ -105,6 +106,7 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             theme: entry.$1,
+            themeAnimationDuration: Duration.zero,
             home: ServiceRequestScreen(
               args: const ServiceRequestArgs(
                 serviceId: 'electricity',
