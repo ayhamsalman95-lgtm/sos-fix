@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../services/theme_controller.dart';
-import '../../theme/app_colors.dart';
 import '../../theme/app_palette.dart';
 import '../../theme/app_text_styles.dart';
 import '../../utils/constants.dart';
@@ -38,7 +37,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     'تنبيهات حالة الطلب والرسائل',
                     style: AppTextStyles.caption,
                   ),
-                  activeThumbColor: AppColors.primary,
+                  activeThumbColor: context.palette.brandForeground,
                 ),
                 const Divider(height: 1),
                 ListTile(

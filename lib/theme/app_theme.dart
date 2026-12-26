@@ -164,7 +164,10 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+          borderSide: BorderSide(
+            color: AppPalette.dark.brandForeground,
+            width: 1.5,
+          ),
         ),
       ),
 

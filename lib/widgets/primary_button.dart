@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_text_styles.dart';
 
 /// A standard filled button used across the app.
@@ -24,6 +25,11 @@ class PrimaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bgColor = isDanger ? AppColors.sos : AppColors.primary;
+    // Outlined buttons draw on the page background, so they use the
+    // theme-aware brand foreground (lighter blue in dark mode).
+    final outlineColor = isDanger
+        ? AppColors.sos
+        : context.palette.brandForeground;
 
     if (isOutlined) {
       return SizedBox(
@@ -31,14 +37,14 @@ class PrimaryButton extends StatelessWidget {
         child: OutlinedButton.icon(
           onPressed: onPressed,
           icon: icon != null
-              ? Icon(icon, color: bgColor)
+              ? Icon(icon, color: outlineColor)
               : const SizedBox.shrink(),
           label: Text(
             label,
-            style: AppTextStyles.button.copyWith(color: bgColor),
+            style: AppTextStyles.button.copyWith(color: outlineColor),
           ),
           style: OutlinedButton.styleFrom(
-            side: BorderSide(color: bgColor, width: 1.4),
+            side: BorderSide(color: outlineColor, width: 1.4),
             padding: const EdgeInsets.symmetric(vertical: 16),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14),
