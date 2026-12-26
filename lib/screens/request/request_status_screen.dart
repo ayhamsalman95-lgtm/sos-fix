@@ -118,7 +118,7 @@ class _RequestStatusScreenState extends State<RequestStatusScreen> {
             Text('تتبع الطلب', style: AppTextStyles.heading3),
             const SizedBox(height: AppConstants.spacingMd),
             if (order.status == OrderStatus.cancelled)
-              const Text(
+              Text(
                 'تم إلغاء هذا الطلب',
                 style: TextStyle(color: context.palette.sosText),
               )
