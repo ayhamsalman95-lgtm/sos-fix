@@ -35,6 +35,21 @@ Future<void> _pumpCard(
   );
 }
 
+/// Waits (with real asynchronous time) until [icon] appears inside the card.
+///
+/// Asset loading is asynchronous, so the errorBuilder fallback is not present
+/// on the first frame. This polls for a bounded time and fails only if the
+/// fallback never appears.
+Future<void> _waitForIcon(WidgetTester tester, IconData icon) async {
+  for (var attempt = 0; attempt < 100; attempt++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump();
+    if (find.byIcon(icon).evaluate().isNotEmpty) return;
+  }
+}
+
 void main() {
   final electricity = _service('electricity');
 
@@ -59,10 +74,20 @@ void main() {
       photoAssetPath: 'assets/images/services/does_not_exist.jpg',
     );
     await tester.pumpAndSettle();
+    await _waitForIcon(tester, electricity.icon);
 
-    // The failed image is replaced by the icon fallback, with no crash.
-    expect(find.byType(Image), findsNothing);
-    expect(find.byIcon(electricity.icon), findsOneWidget);
+    // The Image widget stays in the tree, but its errorBuilder supplies the
+    // content: the icon fallback is rendered inside that Image, and no
+    // RawImage is ever painted because the asset failed to load.
+    expect(find.byType(Image), findsOneWidget);
+    expect(find.byType(RawImage), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byType(Image),
+        matching: find.byIcon(electricity.icon),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('كهرباء'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -76,6 +101,7 @@ void main() {
       theme: AppTheme.dark,
     );
     await tester.pumpAndSettle();
+    await _waitForIcon(tester, electricity.icon);
 
     expect(find.byIcon(electricity.icon), findsOneWidget);
     expect(find.text('كهرباء'), findsOneWidget);
