@@ -129,8 +129,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                 ),
-                RadioListTile<ThemeMode>(
-                  value: ThemeMode.light,
+                RadioGroup<ThemeMode>(
                   groupValue: currentMode,
                   onChanged: (value) {
                     if (value != null) {
@@ -139,34 +138,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       setState(() {});
                     }
                   },
-                  title: const Text('فاتح'),
-                  secondary: const Icon(Icons.light_mode_outlined),
-                ),
-                RadioListTile<ThemeMode>(
-                  value: ThemeMode.dark,
-                  groupValue: currentMode,
-                  onChanged: (value) {
-                    if (value != null) {
-                      ThemeController.setMode(value);
-                      Navigator.pop(context);
-                      setState(() {});
-                    }
-                  },
-                  title: const Text('داكن'),
-                  secondary: const Icon(Icons.dark_mode_outlined),
-                ),
-                RadioListTile<ThemeMode>(
-                  value: ThemeMode.system,
-                  groupValue: currentMode,
-                  onChanged: (value) {
-                    if (value != null) {
-                      ThemeController.setMode(value);
-                      Navigator.pop(context);
-                      setState(() {});
-                    }
-                  },
-                  title: const Text('حسب النظام'),
-                  secondary: const Icon(Icons.settings_suggest_outlined),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const RadioListTile<ThemeMode>(
+                        value: ThemeMode.light,
+                        title: Text('فاتح'),
+                        secondary: Icon(Icons.light_mode_outlined),
+                      ),
+                      const RadioListTile<ThemeMode>(
+                        value: ThemeMode.dark,
+                        title: Text('داكن'),
+                        secondary: Icon(Icons.dark_mode_outlined),
+                      ),
+                      const RadioListTile<ThemeMode>(
+                        value: ThemeMode.system,
+                        title: Text('حسب النظام'),
+                        secondary: Icon(Icons.settings_suggest_outlined),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
