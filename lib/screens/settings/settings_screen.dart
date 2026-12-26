@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../services/theme_controller.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_palette.dart';
 import '../../theme/app_text_styles.dart';
 import '../../utils/constants.dart';
 
@@ -41,9 +42,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(
+                  leading: Icon(
                     Icons.palette_outlined,
-                    color: AppColors.primary,
+                    color: context.palette.brandForeground,
                   ),
                   title: const Text('المظهر', style: AppTextStyles.body),
                   subtitle: Text(
@@ -58,17 +59,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const SizedBox(height: AppConstants.spacingMd),
             _SectionCard(
               children: [
-                const ListTile(
+                ListTile(
                   leading: Icon(
                     Icons.language_outlined,
-                    color: AppColors.primary,
+                    color: context.palette.brandForeground,
                   ),
                   title: Text('اللغة', style: AppTextStyles.body),
                   trailing: Text('العربية', style: AppTextStyles.bodySecondary),
                 ),
                 const Divider(height: 1),
-                const ListTile(
-                  leading: Icon(Icons.info_outline, color: AppColors.primary),
+                ListTile(
+                  leading: Icon(
+                    Icons.info_outline,
+                    color: context.palette.brandForeground,
+                  ),
                   title: Text('عن التطبيق', style: AppTextStyles.body),
                   trailing: Text(
                     '${AppConstants.appName} v1.0',
@@ -76,10 +80,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                 ),
                 const Divider(height: 1),
-                const ListTile(
+                ListTile(
                   leading: Icon(
                     Icons.privacy_tip_outlined,
-                    color: AppColors.primary,
+                    color: context.palette.brandForeground,
                   ),
                   title: Text('سياسة الخصوصية', style: AppTextStyles.body),
                 ),

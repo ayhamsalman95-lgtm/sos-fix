@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_palette.dart';
+
 /// Displays a rating value as a row of a star icon + numeric text
 /// (keeps things simple and beginner-friendly rather than drawing
 /// five individual partial stars).
@@ -27,7 +29,7 @@ class RatingStars extends StatelessWidget {
           style: TextStyle(
             fontSize: size * 0.8,
             fontWeight: FontWeight.w600,
-            color: const Color(0xFF1A1D29),
+            color: context.palette.textPrimary,
           ),
         ),
       ],

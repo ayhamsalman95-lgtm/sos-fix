@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_text_styles.dart';
 
 /// A section title with an optional "see all" action on the other side.
@@ -27,8 +27,8 @@ class SectionHeader extends StatelessWidget {
             onTap: onActionTap,
             child: Text(
               actionLabel!,
-              style: const TextStyle(
-                color: AppColors.primary,
+              style: TextStyle(
+                color: context.palette.brandForeground,
                 fontWeight: FontWeight.w600,
                 fontSize: 13,
               ),

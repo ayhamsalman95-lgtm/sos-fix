@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../models/service_model.dart';
 import '../../services/mock_repository.dart';
 import '../../services/search_service.dart';
-import '../../theme/app_colors.dart';
+import '../../theme/app_palette.dart';
 import '../../theme/app_text_styles.dart';
 import '../../utils/constants.dart';
 import '../../utils/routes.dart';
@@ -43,7 +43,7 @@ class _AllServicesScreenState extends State<AllServicesScreen> {
     final additional = repo.getAdditionalServices();
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.palette.background,
       appBar: AppBar(
         title: const Text(
           'الخدمات',
@@ -83,9 +83,9 @@ class _AllServicesScreenState extends State<AllServicesScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(vertical: 32),
                   decoration: BoxDecoration(
-                    color: AppColors.surface,
+                    color: context.palette.surface,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.border),
+                    border: Border.all(color: context.palette.border),
                   ),
                   child: const Center(child: Text('لا توجد نتائج مطابقة')),
                 )

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../services/mock_repository.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_palette.dart';
 import '../../theme/app_text_styles.dart';
 import '../../utils/constants.dart';
 import '../../utils/routes.dart';
@@ -21,7 +22,7 @@ class HomeScreen extends StatelessWidget {
     final nearby = repo.getNearbyTechnicians(limit: 4);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.palette.background,
       bottomNavigationBar: const AppBottomNav(currentIndex: 0),
       body: SafeArea(
         child: ListView(
@@ -126,29 +127,29 @@ class _TopBar extends StatelessWidget {
           child: const Text('🚨', style: TextStyle(fontSize: 20)),
         ),
         const SizedBox(width: 10),
-        const Text(
+        Text(
           AppConstants.appName,
           style: TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 19,
-            color: AppColors.textPrimary,
+            color: context.palette.textPrimary,
           ),
         ),
         const Spacer(),
         IconButton(
           tooltip: 'الإشعارات',
           onPressed: () {},
-          icon: const Icon(
+          icon: Icon(
             Icons.notifications_none_rounded,
-            color: AppColors.textPrimary,
+            color: context.palette.textPrimary,
           ),
         ),
         IconButton(
           tooltip: 'حسابي',
           onPressed: () => Navigator.pushNamed(context, AppRoutes.profile),
-          icon: const Icon(
+          icon: Icon(
             Icons.account_circle_outlined,
-            color: AppColors.textPrimary,
+            color: context.palette.textPrimary,
           ),
         ),
       ],

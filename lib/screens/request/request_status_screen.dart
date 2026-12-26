@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../models/order_model.dart';
 import '../../services/mock_repository.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_palette.dart';
 import '../../theme/app_text_styles.dart';
 import '../../utils/constants.dart';
 import '../../utils/routes.dart';
@@ -89,9 +90,9 @@ class _RequestStatusScreenState extends State<RequestStatusScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AppColors.surface,
+                color: context.palette.surface,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: AppColors.border),
+                border: Border.all(color: context.palette.border),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -199,7 +200,7 @@ class _TimelineTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = done ? AppColors.success : AppColors.border;
+    final color = done ? AppColors.success : context.palette.border;
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -210,7 +211,7 @@ class _TimelineTile extends StatelessWidget {
                 width: 18,
                 height: 18,
                 decoration: BoxDecoration(
-                  color: done ? AppColors.success : AppColors.surface,
+                  color: done ? AppColors.success : context.palette.surface,
                   shape: BoxShape.circle,
                   border: Border.all(color: color, width: 2),
                 ),

@@ -4,6 +4,7 @@ import '../../models/service_model.dart';
 import '../../models/technician_model.dart';
 import '../../services/mock_repository.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_palette.dart';
 import '../../theme/app_text_styles.dart';
 import '../../utils/constants.dart';
 import '../../utils/routes.dart';
@@ -65,10 +66,10 @@ class TechnicianProfileScreen extends StatelessWidget {
                     backgroundColor: AppColors.primary.withValues(alpha: 0.1),
                     child: Text(
                       t.avatarLabel,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.primary,
+                        color: context.palette.brandForeground,
                       ),
                     ),
                   ),
@@ -104,7 +105,7 @@ class TechnicianProfileScreen extends StatelessWidget {
                           color:
                               (t.available
                                       ? AppColors.success
-                                      : AppColors.textSecondary)
+                                      : context.palette.textSecondary)
                                   .withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(20),
                         ),
@@ -115,7 +116,7 @@ class TechnicianProfileScreen extends StatelessWidget {
                             fontWeight: FontWeight.w600,
                             color: t.available
                                 ? AppColors.success
-                                : AppColors.textSecondary,
+                                : context.palette.textSecondary,
                           ),
                         ),
                       ),
@@ -139,8 +140,8 @@ class TechnicianProfileScreen extends StatelessWidget {
               children: services.map((service) {
                 return Chip(
                   label: Text(service.nameAr),
-                  backgroundColor: AppColors.background,
-                  side: const BorderSide(color: AppColors.border),
+                  backgroundColor: context.palette.background,
+                  side: BorderSide(color: context.palette.border),
                 );
               }).toList(),
             ),
@@ -161,9 +162,9 @@ class TechnicianProfileScreen extends StatelessWidget {
                   margin: const EdgeInsets.only(bottom: 10),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppColors.surface,
+                    color: context.palette.surface,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.border),
+                    border: Border.all(color: context.palette.border),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -250,15 +251,15 @@ class _StatsRow extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14),
       decoration: BoxDecoration(
-        color: AppColors.background,
+        color: context.palette.background,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
         children: [
           _StatItem(label: 'الخبرة', value: '${t.experienceYears} سنوات'),
-          _divider(),
+          _divider(context),
           _StatItem(label: 'أعمال منجزة', value: '${t.completedJobs}'),
-          _divider(),
+          _divider(context),
           _StatItem(
             label: 'المسافة',
             value: '${t.distanceKm.toStringAsFixed(1)} كم',
@@ -268,7 +269,8 @@ class _StatsRow extends StatelessWidget {
     );
   }
 
-  Widget _divider() => Container(width: 1, height: 34, color: AppColors.border);
+  Widget _divider(BuildContext context) =>
+      Container(width: 1, height: 34, color: context.palette.border);
 }
 
 class _StatItem extends StatelessWidget {

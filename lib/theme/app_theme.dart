@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'app_palette.dart';
 
 class AppTheme {
   AppTheme._();
@@ -18,6 +19,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
+      extensions: const [AppPalette.light],
       scaffoldBackgroundColor: AppColors.background,
 
       textTheme: const TextTheme(
@@ -114,6 +116,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
+      extensions: const [AppPalette.dark],
       scaffoldBackgroundColor: darkBackground,
 
       textTheme: const TextTheme(
@@ -179,7 +182,7 @@ class AppTheme {
 
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         backgroundColor: darkSurface,
-        selectedItemColor: AppColors.primary,
+        selectedItemColor: AppPalette.dark.brandForeground,
         unselectedItemColor: Color(0xFFBDBDBD),
         type: BottomNavigationBarType.fixed,
         showUnselectedLabels: true,

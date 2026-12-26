@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../services/mock_repository.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_palette.dart';
 import '../../theme/app_text_styles.dart';
 import '../../utils/constants.dart';
 import '../../utils/routes.dart';
@@ -22,7 +23,7 @@ class TechnicianListScreen extends StatelessWidget {
     final serviceName = service?.nameAr ?? 'الفنيون';
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.palette.background,
       appBar: AppBar(
         title: Text(
           serviceName,

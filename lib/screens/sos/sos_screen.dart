@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../services/mock_repository.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_palette.dart';
 import '../../theme/app_text_styles.dart';
 import '../../utils/constants.dart';
 import '../../utils/routes.dart';
@@ -57,8 +58,8 @@ class SosScreen extends StatelessWidget {
               child: Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(AppConstants.spacingMd),
-                decoration: const BoxDecoration(
-                  color: AppColors.background,
+                decoration: BoxDecoration(
+                  color: context.palette.background,
                   borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
                 ),
                 child: GridView.builder(
@@ -83,7 +84,7 @@ class SosScreen extends StatelessWidget {
                       ),
                       child: Container(
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: context.palette.surface,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             color: AppColors.sos.withValues(alpha: 0.25),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../services/mock_repository.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_palette.dart';
 import '../../theme/app_text_styles.dart';
 import '../../utils/constants.dart';
 import '../../utils/routes.dart';
@@ -29,10 +30,10 @@ class CustomerProfileScreen extends StatelessWidget {
                     backgroundColor: AppColors.primary.withValues(alpha: 0.1),
                     child: Text(
                       customer.avatarLabel,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.primary,
+                        color: context.palette.brandForeground,
                       ),
                     ),
                   ),
@@ -46,9 +47,9 @@ class CustomerProfileScreen extends StatelessWidget {
             const SizedBox(height: AppConstants.spacingLg),
             Container(
               decoration: BoxDecoration(
-                color: AppColors.surface,
+                color: context.palette.surface,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: AppColors.border),
+                border: Border.all(color: context.palette.border),
               ),
               child: Column(
                 children: [
@@ -120,7 +121,7 @@ class _InfoTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon, color: AppColors.primary),
+      leading: Icon(icon, color: context.palette.brandForeground),
       title: Text(label, style: AppTextStyles.caption),
       subtitle: Text(value, style: AppTextStyles.body),
     );
@@ -145,18 +146,18 @@ class _MenuTile extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
-        color: AppColors.surface,
+        color: context.palette.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          side: BorderSide(color: AppColors.border),
+          side: BorderSide(color: context.palette.border),
         ),
         clipBehavior: Clip.antiAlias,
         child: ListTile(
-          leading: Icon(icon, color: color ?? AppColors.textPrimary),
+          leading: Icon(icon, color: color ?? context.palette.textPrimary),
           title: Text(label, style: AppTextStyles.body.copyWith(color: color)),
-          trailing: const Icon(
+          trailing: Icon(
             Icons.chevron_left,
-            color: AppColors.textSecondary,
+            color: context.palette.textSecondary,
           ),
           onTap: onTap,
         ),

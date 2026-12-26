@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 
 /// A styled search text field used on Home and All Services screens.
 class AppSearchField extends StatelessWidget {
@@ -29,8 +29,8 @@ class AppSearchField extends StatelessWidget {
       textAlign: TextAlign.right,
       decoration: InputDecoration(
         hintText: hint,
-        prefixIcon: const Icon(Icons.search, color: AppColors.textSecondary),
-        suffixIcon: const Icon(Icons.tune, color: AppColors.textSecondary),
+        prefixIcon: Icon(Icons.search, color: context.palette.textSecondary),
+        suffixIcon: Icon(Icons.tune, color: context.palette.textSecondary),
       ),
     );
   }

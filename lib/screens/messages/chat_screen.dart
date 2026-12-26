@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../models/message_model.dart';
 import '../../services/mock_repository.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_palette.dart';
 import '../../theme/app_text_styles.dart';
 import '../../utils/constants.dart';
 
@@ -92,18 +93,18 @@ class _ChatScreenState extends State<ChatScreen> {
                       decoration: BoxDecoration(
                         color: m.isFromCustomer
                             ? AppColors.primary
-                            : AppColors.surface,
+                            : context.palette.surface,
                         borderRadius: BorderRadius.circular(14),
                         border: m.isFromCustomer
                             ? null
-                            : Border.all(color: AppColors.border),
+                            : Border.all(color: context.palette.border),
                       ),
                       child: Text(
                         m.text,
                         style: AppTextStyles.body.copyWith(
                           color: m.isFromCustomer
                               ? Colors.white
-                              : AppColors.textPrimary,
+                              : context.palette.textPrimary,
                         ),
                       ),
                     ),
@@ -119,7 +120,10 @@ class _ChatScreenState extends State<ChatScreen> {
                   children: [
                     IconButton(
                       onPressed: _send,
-                      icon: const Icon(Icons.send, color: AppColors.primary),
+                      icon: Icon(
+                        Icons.send,
+                        color: context.palette.brandForeground,
+                      ),
                     ),
                     Expanded(
                       child: TextField(

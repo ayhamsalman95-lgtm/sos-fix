@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/technician_model.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_text_styles.dart';
 import 'rating_stars.dart';
 
@@ -24,9 +25,9 @@ class TechnicianCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: context.palette.surface,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: context.palette.border),
         ),
         padding: const EdgeInsets.all(14),
         child: Row(
@@ -70,10 +71,10 @@ class TechnicianCard extends StatelessWidget {
                     children: [
                       RatingStars(rating: technician.rating),
                       const SizedBox(width: 10),
-                      const Icon(
+                      Icon(
                         Icons.work_outline,
                         size: 14,
-                        color: AppColors.textSecondary,
+                        color: context.palette.textSecondary,
                       ),
                       const SizedBox(width: 2),
                       Text(
@@ -81,10 +82,10 @@ class TechnicianCard extends StatelessWidget {
                         style: AppTextStyles.caption,
                       ),
                       const SizedBox(width: 10),
-                      const Icon(
+                      Icon(
                         Icons.location_on_outlined,
                         size: 14,
-                        color: AppColors.textSecondary,
+                        color: context.palette.textSecondary,
                       ),
                       const SizedBox(width: 2),
                       Text(
@@ -125,8 +126,8 @@ class _Avatar extends StatelessWidget {
           backgroundColor: AppColors.primary.withValues(alpha: 0.1),
           child: Text(
             label,
-            style: const TextStyle(
-              color: AppColors.primary,
+            style: TextStyle(
+              color: context.palette.brandForeground,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -138,9 +139,11 @@ class _Avatar extends StatelessWidget {
             width: 12,
             height: 12,
             decoration: BoxDecoration(
-              color: available ? AppColors.success : AppColors.textSecondary,
+              color: available
+                  ? AppColors.success
+                  : context.palette.textSecondary,
               shape: BoxShape.circle,
-              border: Border.all(color: AppColors.surface, width: 2),
+              border: Border.all(color: context.palette.surface, width: 2),
             ),
           ),
         ),
