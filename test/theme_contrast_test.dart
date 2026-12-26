@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:test_app3/models/order_model.dart';
+import 'package:test_app3/screens/request/service_request_screen.dart';
+import 'package:test_app3/theme/app_theme.dart';
 import 'package:test_app3/theme/app_colors.dart';
 import 'package:test_app3/theme/app_palette.dart';
 import 'package:test_app3/theme/color_contrast.dart';
+import 'package:test_app3/utils/routes.dart';
 import 'package:test_app3/widgets/order_status_badge.dart';
+import 'package:test_app3/widgets/primary_button.dart';
 
 void main() {
   const minimum = 4.5;
@@ -63,6 +67,59 @@ void main() {
       expect(dark, const Color(0xFFBDBDBD));
       final darkTint = Color.alphaBlend(AppColors.statusNew.withValues(alpha: 0.1), AppPalette.dark.surface);
       expect(ColorContrast.ratio(dark, darkTint), greaterThanOrEqualTo(minimum));
+    });
+  });
+
+  group('emergency UI text and icon separation', () {
+    testWidgets('outlined danger button uses accessible text and original red icon', (tester) async {
+      for (final entry in [
+        (AppTheme.light, AppPalette.light),
+        (AppTheme.dark, AppPalette.dark),
+      ]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: entry.$1,
+            home: Scaffold(
+              body: PrimaryButton(
+                label: 'إجراء طارئ',
+                icon: Icons.warning_amber_rounded,
+                isDanger: true,
+                isOutlined: true,
+                onPressed: () {},
+              ),
+            ),
+          ),
+        );
+        final label = tester.widget<Text>(find.text('إجراء طارئ'));
+        final icon = tester.widget<Icon>(find.byIcon(Icons.warning_amber_rounded));
+        expect(label.style?.color, entry.$2.sosText);
+        expect(icon.color, AppColors.sos);
+      }
+    });
+
+    testWidgets('service-request warning text adapts while warning icon stays red', (tester) async {
+      for (final entry in [
+        (AppTheme.light, AppPalette.light),
+        (AppTheme.dark, AppPalette.dark),
+      ]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: entry.$1,
+            home: ServiceRequestScreen(
+              args: const ServiceRequestArgs(
+                serviceId: 'electricity',
+                isEmergency: true,
+              ),
+            ),
+          ),
+        );
+        final warning = tester.widget<Text>(
+          find.text('طلب طارئ - سيتم إعطاؤه أولوية في الاستجابة'),
+        );
+        final icon = tester.widget<Icon>(find.byIcon(Icons.warning_amber_rounded));
+        expect(warning.style?.color, entry.$2.sosText);
+        expect(icon.color, AppColors.sos);
+      }
     });
   });
 }
