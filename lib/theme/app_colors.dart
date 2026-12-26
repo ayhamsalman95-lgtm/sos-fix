@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// FIXIO visual identity: premium emerald with a deeper accessible action color.
+/// FIXIO premium neutral surfaces with emerald brand accents.
 /// SOS red remains reserved for emergency semantics.
 class AppColors {
   AppColors._();
@@ -15,13 +15,13 @@ class AppColors {
   static const Color sosDark = Color(0xFFC1272D);
   static const Color accent = Color(0xFFB7E4CF);
 
-  static const Color background = Color(0xFFF6FBF8);
+  static const Color background = Color(0xFFF5F6F7);
   static const Color surface = Color(0xFFFFFFFF);
-  static const Color surfaceVariant = Color(0xFFEEF7F2);
-  static const Color border = Color(0xFFD9ECE2);
+  static const Color surfaceVariant = Color(0xFFEEF1F2);
+  static const Color border = Color(0xFFE3E7E8);
 
-  static const Color textPrimary = Color(0xFF14231C);
-  static const Color textSecondary = Color(0xFF5B6E64);
+  static const Color textPrimary = Color(0xFF171D1B);
+  static const Color textSecondary = Color(0xFF68736F);
   static const Color textOnPrimary = Color(0xFFFFFFFF);
 
   static const Color success = Color(0xFF23834F);

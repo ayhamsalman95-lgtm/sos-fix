@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
 
-/// Consistent rounded search field for service discovery.
+/// Compact, low-contrast search surface for service discovery.
 class AppSearchField extends StatelessWidget {
   final String hint;
   final ValueChanged<String>? onChanged;
@@ -23,14 +23,14 @@ class AppSearchField extends StatelessWidget {
       textAlign: TextAlign.right,
       decoration: InputDecoration(
         hintText: hint,
-        prefixIcon: Icon(Icons.search_rounded, color: palette.brandForeground, size: 23),
-        suffixIcon: Icon(Icons.tune_rounded, color: palette.textSecondary, size: 20),
+        prefixIcon: Icon(Icons.search_rounded, color: palette.brandForeground, size: 21),
+        suffixIcon: Icon(Icons.tune_rounded, color: palette.textSecondary, size: 19),
         fillColor: palette.surface,
         filled: true,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 17),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: BorderSide(color: palette.border)),
-        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: BorderSide(color: palette.border)),
-        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: BorderSide(color: palette.brandForeground, width: 1.5)),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: BorderSide(color: palette.border)),
+        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: BorderSide(color: palette.border)),
+        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: BorderSide(color: palette.brandForeground, width: 1.5)),
       ),
     );
   }
