@@ -97,7 +97,8 @@ class CustomerProfileScreen extends StatelessWidget {
             _MenuTile(
               icon: Icons.logout,
               label: 'تسجيل الخروج',
-              color: AppColors.danger,
+              iconColor: AppColors.sos,
+              textColor: context.palette.sosText,
               onTap: () {},
             ),
           ],
@@ -132,13 +133,15 @@ class _MenuTile extends StatelessWidget {
   final IconData icon;
   final String label;
   final VoidCallback onTap;
-  final Color? color;
+  final Color? iconColor;
+  final Color? textColor;
 
   const _MenuTile({
     required this.icon,
     required this.label,
     required this.onTap,
-    this.color,
+    this.iconColor,
+    this.textColor,
   });
 
   @override
@@ -153,8 +156,8 @@ class _MenuTile extends StatelessWidget {
         ),
         clipBehavior: Clip.antiAlias,
         child: ListTile(
-          leading: Icon(icon, color: color ?? context.palette.textPrimary),
-          title: Text(label, style: AppTextStyles.body.copyWith(color: color)),
+          leading: Icon(icon, color: iconColor ?? textColor ?? context.palette.textPrimary),
+          title: Text(label, style: AppTextStyles.body.copyWith(color: textColor)),
           trailing: Icon(
             Icons.chevron_left,
             color: context.palette.textSecondary,

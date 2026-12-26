@@ -6,8 +6,8 @@ import 'app_colors.dart';
 ///
 /// Light values match [AppColors] exactly, so light mode is unchanged.
 /// Dark values are used when the dark theme is active.
-/// Brand fills (primary, SOS red), white text on colored backgrounds and
-/// semantic status colors are NOT part of this palette and stay fixed.
+/// Brand fills and emergency graphical accents remain fixed. Semantic
+/// foregrounds for emergency and success text adapt to the active theme.
 @immutable
 class AppPalette extends ThemeExtension<AppPalette> {
   final Color background;
@@ -19,6 +19,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// Brand blue when used as a foreground (icons, text, borders).
   /// The deep brand blue is too dark to read on dark surfaces.
   final Color brandForeground;
+  final Color sosText;
+  final Color successText;
 
   const AppPalette({
     required this.background,
@@ -27,6 +29,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.textPrimary,
     required this.textSecondary,
     required this.brandForeground,
+    required this.sosText,
+    required this.successText,
   });
 
   static const AppPalette light = AppPalette(
@@ -36,6 +40,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
     textPrimary: AppColors.textPrimary,
     textSecondary: AppColors.textSecondary,
     brandForeground: AppColors.primary,
+    sosText: AppColors.sosDark,
+    successText: Color(0xFF176B2D),
   );
 
   static const AppPalette dark = AppPalette(
@@ -45,6 +51,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
     textPrimary: Color(0xFFFFFFFF),
     textSecondary: Color(0xFFBDBDBD),
     brandForeground: Color(0xFF8FB3F0),
+    sosText: Color(0xFFFF8A91),
+    successText: Color(0xFF73D58A),
   );
 
   @override
@@ -55,6 +63,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? textPrimary,
     Color? textSecondary,
     Color? brandForeground,
+    Color? sosText,
+    Color? successText,
   }) {
     return AppPalette(
       background: background ?? this.background,
@@ -63,6 +73,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
       textPrimary: textPrimary ?? this.textPrimary,
       textSecondary: textSecondary ?? this.textSecondary,
       brandForeground: brandForeground ?? this.brandForeground,
+      sosText: sosText ?? this.sosText,
+      successText: successText ?? this.successText,
     );
   }
 
@@ -76,6 +88,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
       textPrimary: Color.lerp(textPrimary, other.textPrimary, t)!,
       textSecondary: Color.lerp(textSecondary, other.textSecondary, t)!,
       brandForeground: Color.lerp(brandForeground, other.brandForeground, t)!,
+      sosText: Color.lerp(sosText, other.sosText, t)!,
+      successText: Color.lerp(successText, other.successText, t)!,
     );
   }
 }

@@ -120,7 +120,7 @@ class _RequestStatusScreenState extends State<RequestStatusScreen> {
             if (order.status == OrderStatus.cancelled)
               const Text(
                 'تم إلغاء هذا الطلب',
-                style: TextStyle(color: AppColors.danger),
+                style: TextStyle(color: context.palette.sosText),
               )
             else
               Column(

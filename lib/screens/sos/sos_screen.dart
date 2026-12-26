@@ -17,9 +17,9 @@ class SosScreen extends StatelessWidget {
     final popular = MockRepository.instance.getPopularServices();
 
     return Scaffold(
-      backgroundColor: AppColors.sos,
+      backgroundColor: AppColors.sosDark,
       appBar: AppBar(
-        backgroundColor: AppColors.sos,
+        backgroundColor: AppColors.sosDark,
         foregroundColor: Colors.white,
         elevation: 0,
         title: const Text('طلب طارئ', style: TextStyle(color: Colors.white)),
@@ -48,7 +48,7 @@ class SosScreen extends StatelessWidget {
                   SizedBox(height: 6),
                   Text(
                     'سيتم إرسال طلبك بأولوية قصوى لأقرب فني متاح',
-                    style: TextStyle(color: Colors.white70, fontSize: 13),
+                    style: TextStyle(color: Colors.white, fontSize: 13),
                     textAlign: TextAlign.center,
                   ),
                 ],

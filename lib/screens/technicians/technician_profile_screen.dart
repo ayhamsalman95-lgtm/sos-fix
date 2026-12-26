@@ -115,7 +115,7 @@ class TechnicianProfileScreen extends StatelessWidget {
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: t.available
-                                ? AppColors.success
+                                ? context.palette.successText
                                 : context.palette.textSecondary,
                           ),
                         ),

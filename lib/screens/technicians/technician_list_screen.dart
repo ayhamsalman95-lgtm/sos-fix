@@ -77,7 +77,7 @@ class TechnicianListScreen extends StatelessWidget {
               ),
       ),
       floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: AppColors.sos,
+        backgroundColor: AppColors.sosDark,
         onPressed: () => Navigator.pushNamed(
           context,
           AppRoutes.serviceRequest,

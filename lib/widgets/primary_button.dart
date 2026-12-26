@@ -24,11 +24,14 @@ class PrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bgColor = isDanger ? AppColors.sos : AppColors.primary;
+    final bgColor = isDanger ? AppColors.sosDark : AppColors.primary;
     // Outlined buttons draw on the page background, so they use the
     // theme-aware brand foreground (lighter blue in dark mode).
     final outlineColor = isDanger
         ? AppColors.sos
+        : context.palette.brandForeground;
+    final outlineTextColor = isDanger
+        ? context.palette.sosText
         : context.palette.brandForeground;
 
     if (isOutlined) {
@@ -41,7 +44,7 @@ class PrimaryButton extends StatelessWidget {
               : const SizedBox.shrink(),
           label: Text(
             label,
-            style: AppTextStyles.button.copyWith(color: outlineColor),
+            style: AppTextStyles.button.copyWith(color: outlineTextColor),
           ),
           style: OutlinedButton.styleFrom(
             side: BorderSide(color: outlineColor, width: 1.4),

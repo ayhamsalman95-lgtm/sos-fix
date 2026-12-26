@@ -112,7 +112,7 @@ class _ServiceRequestScreenState extends State<ServiceRequestScreen> {
                       color: AppColors.sos.withValues(alpha: 0.3),
                     ),
                   ),
-                  child: const Row(
+                  child: Row(
                     children: [
                       Icon(Icons.warning_amber_rounded, color: AppColors.sos),
                       SizedBox(width: 8),
@@ -120,7 +120,7 @@ class _ServiceRequestScreenState extends State<ServiceRequestScreen> {
                         child: Text(
                           'طلب طارئ - سيتم إعطاؤه أولوية في الاستجابة',
                           style: TextStyle(
-                            color: AppColors.sosDark,
+                            color: context.palette.sosText,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
